@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.M.E Laboratories (Unani) - Sales & Invoice Portal</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #15803d;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+    }
+
+    .login-box {
+      max-width: 430px;
+      margin: 40px auto;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #1e293b;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15,118,110,0.14);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 9px;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .num {
+      text-align: right;
+    }
+
+    .summary-box {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .summary-card {
+      min-width: 270px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .summary-row.total {
+      border-top: 1.5px solid var(--text);
+      padding-top: 8px;
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Printable Invoice Sheet */
+    .invoice-sheet {
+      background: #fff;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      padding: 24px;
+      margin-top: 14px;
+    }
+
+    .inv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+
+    .inv-company {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .inv-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      background: #fff;
+    }
+
+    .inv-title-right {
+      text-align: right;
+    }
+
+    .inv-title-right h2 {
+      font-size: 22px;
+      color: var(--primary-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .inv-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+
+    .inv-meta-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 13px;
+      background: #fafafa;
+    }
+
+    .inv-meta-box p {
+      margin-bottom: 5px;
+    }
+
+    .inv-signatures {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 56px;
+      padding-top: 10px;
+      gap: 30px;
+    }
+
+    .sig-box {
+      width: 220px;
+      text-align: center;
+      border-top: 1.5px solid #0f172a;
+      padding-top: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .helper-text {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .invoice-sheet {
+        border: none;
+        padding: 10px;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand-header">
+      <img id="headerLogo" class="brand-logo" alt="S.M.E Laboratories (Unani) Logo" />
+      <div class="brand-title">
+        <h1>S.M.E Laboratories (Unani)</h1>
+        <p>Sales Order, Product &amp; Invoice Management System</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="portalBadge" class="badge">Portal</span>
+      <button id="logoutBtn" class="btn btn-outline btn-sm hidden" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN SECTION -->
+    <section id="loginSection" class="card login-box">
+      <div style="text-align:center; margin-bottom:14px;">
+        <img id="loginLogo" src="" alt="Logo" style="width:76px;height:76px;object-fit:contain;margin:0 auto 8px;display:block;" />
+        <h2 style="font-size:20px; color:var(--primary-dark);">Portal Login</h2>
+        <p class="helper-text">Select role and enter access PIN</p>
+      </div>
+
+      <div class="form-group">
+        <label for="roleSelect">Portal Role</label>
+        <select id="roleSelect">
+          <option value="mpo">MPO Portal (PIN: 1122)</option>
+          <option value="admin">Admin Portal (PIN: 1234)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="pinInput">Access PIN</label>
+        <input id="pinInput" type="password" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') login()" />
+        <div id="loginError" class="error-text hidden">Invalid PIN. Please try again.</div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="login()">Login to System</button>
+    </section>
+
+    <!-- MAIN APP SECTION -->
+    <section id="appSection" class="hidden">
+      <div class="tabs no-print">
+        <button id="tabInvoice" class="tab-btn active" onclick="switchTab('invoice')">Create &amp; Print Invoice</button>
+        <button id="tabProducts" class="tab-btn" onclick="switchTab('products')">Manage Products</button>
+        <button id="tabHistory" class="tab-btn" onclick="switchTab('history')">Saved Invoices</button>
+        <button id="tabBranding" class="tab-btn hidden" onclick="switchTab('branding')">Company Logo &amp; Settings</button>
+      </div>
+
+      <!-- TAB 1: INVOICE BUILDER -->
+      <div id="viewInvoice">
+        <div class="card no-print">
+          <h3 style="margin-bottom:12px; color:var(--primary-dark);">Customer &amp; MPO Details</h3>
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="serialNo">Serial No. / Invoice No.</label>
+              <input id="serialNo" type="text" oninput="renderInvoicePreview()" />
+            </div>
+            <div class="form-group">
+              <label for="invoiceDate">Date</label>
+              <input id="invoiceDate" type="date" onchange="renderInvoicePreview()" />
+            </div>
+            <div class="form-group">
+              <label for="customerName">Customer Name</label>
+              <input id="customerName" type="text" placeholder="Enter Customer / Pharmacy Name" oninput="renderInvoicePreview()" />
+            </div>
+            <div class="form-group">
+              <label for="customerAddress">Customer Address</label>
+              <input id="customerAddress" type="text" placeholder="Enter Customer Address" oninput="renderInvoicePreview()" />
+            </div>
+            <div class="form-group">
+              <label for="customerMobile">Customer Mobile Number</label>
+              <input id="customerMobile" type="text" placeholder="01XXXXXXXXX" oninput="renderInvoicePreview()" />
+            </div>
+            <div class="form-group">
+              <label for="mpoName">Name of MPO</label>
+              <input id="mpoName" type="text" placeholder="Enter MPO Name" oninput="renderInvoicePreview()" />
+            </div>
+            <div class="form-group">
+              <label for="mpoMobile">MPO Mobile Number</label>
+              <input id="mpoMobile" type="text" placeholder="01XXXXXXXXX" oninput="renderInvoicePreview()" />
+            </div>
+          </div>
+
+          <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+          <h3 style="margin-bottom:10px; color:var(--primary-dark);">Add Item to Invoice</h3>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="itemProductSelect">Product</label>
+              <select id="itemProductSelect" onchange="onProductSelectChange()"></select>
+            </div>
+            <div class="form-group">
+              <label for="itemRate">Rate</label>
+              <input id="itemRate" type="number" min="0" step="0.01" placeholder="0.00" oninput="renderInvoicePreview()" />
+            </div>
+            <div class="form-group">
+              <label for="itemDiscount">Discount (Amount)</label>
+              <input id="itemDiscount" type="number" min="0" step="0.01" value="0" placeholder="0.00" />
+            </div>
+            <div class="form-group">
+              <label for="itemQty">Quantity</label>
+              <input id="itemQty" type="number" min="1" step="1" value="1" />
+            </div>
+            <div class="form-group" style="display:flex; align-items:flex-end;">
+              <button class="btn btn-success" style="width:100%; justify-content:center;" onclick="addInvoiceItem()">+ Add Product Row</button>
+            </div>
+          </div>
+          <p class="helper-text">Tip: Add new products anytime under the <strong>Manage Products</strong> tab whenever new stock arrives.</p>
+        </div>
+
+        <!-- LIVE PRINTABLE INVOICE SHEET -->
+        <div id="invoiceSheet" class="invoice-sheet">
+          <div class="inv-header">
+            <div class="inv-company">
+              <img id="invLogo" class="inv-logo" alt="Company Logo" />
+              <div>
+                <h2 style="font-size:20px; color:#0f172a;">S.M.E Laboratories (Unani)</h2>
+                <p style="font-size:12.5px; color:#475569;">Unani Medicine Manufacturer &amp; Distributor</p>
+              </div>
+            </div>
+            <div class="inv-title-right">
+              <h2>INVOICE</h2>
+              <p style="font-size:13px;"><strong>Serial No.:</strong> <span id="prevSerial">-</span></p>
+              <p style="font-size:13px;"><strong>Date:</strong> <span id="prevDate">-</span></p>
+            </div>
+          </div>
+
+          <div class="inv-meta-grid">
+            <div class="inv-meta-box">
+              <p><strong>Customer Name:</strong> <span id="prevCustName">-</span></p>
+              <p><strong>Customer Address:</strong> <span id="prevCustAddress">-</span></p>
+              <p><strong>Customer Mobile Number:</strong> <span id="prevCustMobile">-</span></p>
+            </div>
+            <div class="inv-meta-box">
+              <p><strong>Name of MPO:</strong> <span id="prevMpoName">-</span></p>
+              <p><strong>MPO Mobile Number:</strong> <span id="prevMpoMobile">-</span></p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:65px;">SL No.</th>
+                  <th>Product</th>
+                  <th class="num" style="width:110px;">Rate</th>
+                  <th class="num" style="width:110px;">Discount</th>
+                  <th class="num" style="width:100px;">Quantity</th>
+                  <th class="num" style="width:130px;">Amount</th>
+                  <th class="no-print" style="width:75px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceItemsBody">
+                <tr>
+                  <td colspan="7" style="text-align:center; color:var(--muted);">No products added yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-card">
+              <div class="summary-row">
+                <span>Gross Total:</span>
+                <span id="prevGross">0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Total Discount:</span>
+                <span id="prevDiscountTotal">0.00</span>
+              </div>
+              <div class="summary-row total">
+                <span>Net Amount:</span>
+                <span id="prevNetTotal">0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="inv-signatures">
+            <div class="sig-box">Customer Received</div>
+            <div class="sig-box">Prepared By</div>
+          </div>
+        </div>
+
+        <div class="card no-print" style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+          <button class="btn btn-outline" onclick="clearCurrentInvoice()">Clear Form</button>
+          <button class="btn btn-primary" onclick="saveInvoice()">Save Invoice</button>
+          <button class="btn btn-success" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: MANAGE PRODUCTS -->
+      <div id="viewProducts" class="card hidden">
+        <h3 style="margin-bottom:12px; color:var(--primary-dark);">Add / Update Products</h3>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="newProdName">Product Name</label>
+            <input id="newProdName" type="text" placeholder="Enter new product name" />
+          </div>
+          <div class="form-group">
+            <label for="newProdRate">Default Rate</label>
+            <input id="newProdRate" type="number" min="0" step="0.01" placeholder="0.00" />
+          </div>
+          <div class="form-group" style="display:flex; align-items:flex-end;">
+            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addProduct()">+ Save Product</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:65px;">SL No.</th>
+                <th>Product Name</th>
+                <th class="num" style="width:140px;">Default Rate</th>
+                <th style="width:110px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="productListBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: SAVED INVOICES -->
+      <div id="viewHistory" class="card hidden">
+        <h3 style="margin-bottom:12px; color:var(--primary-dark);">Saved Invoices</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Serial No.</th>
+                <th>Date</th>
+                <th>Customer Name</th>
+                <th>MPO Name</th>
+                <th class="num">Net Amount</th>
+                <th style="width:170px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="savedInvoicesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: BRANDING / LOGO -->
+      <div id="viewBranding" class="card hidden">
+        <h3 style="margin-bottom:10px; color:var(--primary-dark);">Company Logo Settings</h3>
+        <p class="helper-text" style="margin-bottom:12px;">Upload your S.M.E Laboratories (Unani) logo image (PNG/JPG). It will be saved in browser storage and shown on the header and every invoice.</p>
+        <div class="form-group" style="max-width:420px;">
+          <label for="logoUploadInput">Select Logo Image</label>
+          <input id="logoUploadInput" type="file" accept="image/*" onchange="handleLogoUpload(event)" />
+        </div>
+        <div style="margin-top:12px; display:flex; align-items:center; gap:14px;">
+          <img id="settingsLogoPreview" style="width:84px;height:84px;object-fit:contain;border:1px solid var(--border);border-radius:8px;padding:4px;" alt="Logo Preview" />
+          <button class="btn btn-outline btn-sm" onclick="resetDefaultLogo()">Reset Default Logo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEYS = {
+      PRODUCTS: "sme_unani_products_v1",
+      INVOICES: "sme_unani_invoices_v1",
+      SERIAL_COUNTER: "sme_unani_serial_counter_v1",
+      LOGO: "sme_unani_logo_v1"
+    };
+
+    // Clean SVG fallback logo for S.M.E Laboratories (Unani)
+    const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+        <rect width="160" height="160" rx="18" fill="#dcfce7"/>
+        <polygon points="80,16 42,60 118,60" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+        <path d="M80 24 C72 36, 72 48, 80 55 C88 48, 88 36, 80 24 Z" fill="#15803d"/>
+        <path d="M74 34 C62 36, 58 46, 68 53 C73 48, 75 41, 74 34 Z" fill="#16a34a"/>
+        <path d="M86 34 C98 36, 102 46, 92 53 C87 48, 85 41, 86 34 Z" fill="#16a34a"/>
+        <rect x="16" y="60" width="128" height="44" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="2.5"/>
+        <text x="80" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="bold">
+          <tspan fill="#1e3a8a">SM</tspan><tspan fill="#dc2626">E</tspan>
+        </text>
+        <text x="80" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#14532d">S.M.E Laboratories</text>
+        <text x="80" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d">(Unani)</text>
+      </svg>
+    `);
+
+    const PINS = {
+      mpo: "1122",
+      admin: "1234"
+    };
+
+    let currentRole = null;
+    let currentItems = [];
+
+    function getLogo() {
+      return localStorage.getItem(STORAGE_KEYS.LOGO) || DEFAULT_LOGO_SVG;
+    }
+
+    function applyLogos() {
+      const logo = getLogo();
+      ["headerLogo", "loginLogo", "invLogo", "settingsLogoPreview"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.src = logo;
+      });
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        localStorage.setItem(STORAGE_KEYS.LOGO, evt.target.result);
+        applyLogos();
+        alert("Company logo updated successfully.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDefaultLogo() {
+      localStorage.removeItem(STORAGE_KEYS.LOGO);
+      applyLogos();
+      alert("Default logo restored.");
+    }
+
+    function getProducts() {
+      const raw = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (_) {}
+      }
+      const initial = [];
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(initial));
+      return initial;
+    }
+
+    function saveProducts(list) {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(list));
+    }
+
+    function getInvoices() {
+      const raw = localStorage.getItem(STORAGE_KEYS.INVOICES);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (_) {}
+      }
+      return [];
+    }
+
+    function saveInvoicesList(list) {
+      localStorage.setItem(STORAGE_KEYS.INVOICES, JSON.stringify(list));
+    }
+
+    function peekNextSerial() {
+      const num = parseInt(localStorage.getItem(STORAGE_KEYS.SERIAL_COUNTER) || "1", 10);
+      return "INV-" + String(num).padStart(4, "0");
+    }
+
+    function consumeNextSerial() {
+      const num = parseInt(localStorage.getItem(STORAGE_KEYS.SERIAL_COUNTER) || "1", 10);
+      localStorage.setItem(STORAGE_KEYS.SERIAL_COUNTER, String(num + 1));
+    }
+
+    function initQueryPortalHint() {
+      const params = new URLSearchParams(window.location.search);
+      const portalParam = (params.get("portal") || "").toLowerCase();
+      if (portalParam === "admin" || portalParam === "mpo") {
+        document.getElementById("roleSelect").value = portalParam;
+      }
+    }
+
+    function login() {
+      const role = document.getElementById("roleSelect").value;
+      const pin = document.getElementById("pinInput").value.trim();
+      const errEl = document.getElementById("loginError");
+
+      if (pin === PINS[role]) {
+        errEl.classList.add("hidden");
+        currentRole = role;
+        document.getElementById("loginSection").classList.add("hidden");
+        document.getElementById("appSection").classList.remove("hidden");
+        document.getElementById("logoutBtn").classList.remove("hidden");
+        document.getElementById("portalBadge").textContent = role === "admin" ? "Admin Portal" : "MPO Portal";
+
+        if (role === "admin") {
+          document.getElementById("tabBranding").classList.remove("hidden");
+        } else {
+          document.getElementById("tabBranding").classList.add("hidden");
+        }
+
+        initInvoiceDefaults();
+        refreshProductDropdown();
+        renderProductTable();
+        renderSavedInvoices();
+        renderInvoicePreview();
+      } else {
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function logout() {
+      currentRole = null;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
+      document.getElementById("portalBadge").textContent = "Portal";
+    }
+
+    function switchTab(tabName) {
+      ["invoice", "products", "history", "branding"].forEach(name => {
+        document.getElementById("view" + name.charAt(0).toUpperCase() + name.slice(1)).classList.toggle("hidden", name !== tabName);
+        const btn = document.getElementById("tab" + name.charAt(0).toUpperCase() + name.slice(1));
+        if (btn) btn.classList.toggle("active", name === tabName);
+      });
+      if (tabName === "products") renderProductTable();
+      if (tabName === "history") renderSavedInvoices();
+      if (tabName === "invoice") {
+        refreshProductDropdown();
+        renderInvoicePreview();
+      }
+    }
+
+    function initInvoiceDefaults() {
+      const serialEl = document.getElementById("serialNo");
+      const dateEl = document.getElementById("invoiceDate");
+      if (!serialEl.value) serialEl.value = peekNextSerial();
+      if (!dateEl.value) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, "0");
+        const dd = String(today.getDate()).padStart(2, "0");
+        dateEl.value = `${yyyy}-${mm}-${dd}`;
+      }
+    }
+
+    function addProduct() {
+      const name = document.getElementById("newProdName").value.trim();
+      const rate = parseFloat(document.getElementById("newProdRate").value);
+      if (!name) {
+        alert("Please enter a product name.");
+        return;
+      }
+      const list = getProducts();
+      list.push({
+        id: Date.now(),
+        name,
+        rate: isNaN(rate) || rate < 0 ? 0 : rate
+      });
+      saveProducts(list);
+      document.getElementById("newProdName").value = "";
+      document.getElementById("newProdRate").value = "";
+      renderProductTable();
+      refreshProductDropdown();
+      alert("Product added.");
+    }
+
+    function deleteProduct(id) {
+      const list = getProducts().filter(p => p.id !== id);
+      saveProducts(list);
+      renderProductTable();
+      refreshProductDropdown();
+    }
+
+    function renderProductTable() {
+      const list = getProducts();
+      const tbody = document.getElementById("productListBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">No products added yet. Add products as new stock arrives.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((p, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(p.name)}</td>
+          <td class="num">${Number(p.rate).toFixed(2)}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function refreshProductDropdown() {
+      const list = getProducts();
+      const select = document.getElementById("itemProductSelect");
+      if (!list.length) {
+        select.innerHTML = `<option value="">-- No products added yet (Add in Manage Products) --</option>`;
+        return;
+      }
+      select.innerHTML = `<option value="">-- Select Product --</option>` + list.map(p =>
+        `<option value="${p.id}" data-rate="${p.rate}" data-name="${escapeAttr(p.name)}">${escapeHtml(p.name)} (${Number(p.rate).toFixed(2)})</option>`
+      ).join("");
+    }
+
+    function onProductSelectChange() {
+      const select = document.getElementById("itemProductSelect");
+      const opt = select.options[select.selectedIndex];
+      if (opt && opt.dataset.rate !== undefined) {
+        document.getElementById("itemRate").value = opt.dataset.rate;
+      }
+    }
+
+    function addInvoiceItem() {
+      const select = document.getElementById("itemProductSelect");
+      const opt = select.options[select.selectedIndex];
+      const productName = (opt && opt.dataset.name) ? opt.dataset.name : "";
+      const rate = parseFloat(document.getElementById("itemRate").value);
+      const discount = parseFloat(document.getElementById("itemDiscount").value) || 0;
+      const qty = parseFloat(document.getElementById("itemQty").value);
+
+      if (!productName) {
+        alert("Please select a product.");
+        return;
+      }
+      if (isNaN(rate) || rate < 0) {
+        alert("Please enter a valid rate.");
+        return;
+      }
+      if (isNaN(qty) || qty <= 0) {
+        alert("Please enter a valid quantity.");
+        return;
+      }
+      if (discount < 0) {
+        alert("Discount cannot be negative.");
+        return;
+      }
+
+      const rawAmount = (rate * qty) - discount;
+      const amount = rawAmount < 0 ? 0 : rawAmount;
+
+      currentItems.push({
+        product: productName,
+        rate,
+        discount,
+        qty,
+        amount
+      });
+
+      document.getElementById("itemDiscount").value = "0";
+      document.getElementById("itemQty").value = "1";
+      renderInvoicePreview();
+    }
+
+    function removeInvoiceItem(index) {
+      currentItems.splice(index, 1);
+      renderInvoicePreview();
+    }
+
+    function renderInvoicePreview() {
+      document.getElementById("prevSerial").textContent = document.getElementById("serialNo").value.trim() || "-";
+      document.getElementById("prevDate").textContent = document.getElementById("invoiceDate").value || "-";
+      document.getElementById("prevCustName").textContent = document.getElementById("customerName").value.trim() || "-";
+      document.getElementById("prevCustAddress").textContent = document.getElementById("customerAddress").value.trim() || "-";
+      document.getElementById("prevCustMobile").textContent = document.getElementById("customerMobile").value.trim() || "-";
+      document.getElementById("prevMpoName").textContent = document.getElementById("mpoName").value.trim() || "-";
+      document.getElementById("prevMpoMobile").textContent = document.getElementById("mpoMobile").value.trim() || "-";
+
+      const tbody = document.getElementById("invoiceItemsBody");
+      if (!currentItems.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">No products added yet.</td></tr>`;
+        document.getElementById("prevGross").textContent = "0.00";
+        document.getElementById("prevDiscountTotal").textContent = "0.00";
+        document.getElementById("prevNetTotal").textContent = "0.00";
+        return;
+      }
+
+      let grossTotal = 0;
+      let discountTotal = 0;
+      let netTotal = 0;
+
+      tbody.innerHTML = currentItems.map((item, idx) => {
+        const lineGross = item.rate * item.qty;
+        grossTotal += lineGross;
+        discountTotal += item.discount;
+        netTotal += item.amount;
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(item.product)}</td>
+            <td class="num">${Number(item.rate).toFixed(2)}</td>
+            <td class="num">${Number(item.discount).toFixed(2)}</td>
+            <td class="num">${Number(item.qty)}</td>
+            <td class="num">${Number(item.amount).toFixed(2)}</td>
+            <td class="no-print"><button class="btn btn-danger btn-sm" onclick="removeInvoiceItem(${idx})">X</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("prevGross").textContent = grossTotal.toFixed(2);
+      document.getElementById("prevDiscountTotal").textContent = discountTotal.toFixed(2);
+      document.getElementById("prevNetTotal").textContent = netTotal.toFixed(2);
+    }
+
+    function saveInvoice() {
+      if (!currentItems.length) {
+        alert("Please add at least one product before saving.");
+        return;
+      }
+      const serial = document.getElementById("serialNo").value.trim() || peekNextSerial();
+      const date = document.getElementById("invoiceDate").value || "";
+      const customerName = document.getElementById("customerName").value.trim();
+      const customerAddress = document.getElementById("customerAddress").value.trim();
+      const customerMobile = document.getElementById("customerMobile").value.trim();
+      const mpoName = document.getElementById("mpoName").value.trim();
+      const mpoMobile = document.getElementById("mpoMobile").value.trim();
+
+      const netTotal = currentItems.reduce((sum, item) => sum + item.amount, 0);
+
+      const record = {
+        id: Date.now(),
+        serial,
+        date,
+        customerName,
+        customerAddress,
+        customerMobile,
+        mpoName,
+        mpoMobile,
+        items: JSON.parse(JSON.stringify(currentItems)),
+        netTotal
+      };
+
+      const invoices = getInvoices();
+      invoices.unshift(record);
+      saveInvoicesList(invoices);
+
+      if (serial === peekNextSerial()) {
+        consumeNextSerial();
+      }
+
+      renderSavedInvoices();
+      alert("Invoice saved successfully.");
+    }
+
+    function clearCurrentInvoice() {
+      currentItems = [];
+      document.getElementById("serialNo").value = peekNextSerial();
+      document.getElementById("customerName").value = "";
+      document.getElementById("customerAddress").value = "";
+      document.getElementById("customerMobile").value = "";
+      document.getElementById("mpoName").value = "";
+      document.getElementById("mpoMobile").value = "";
+      document.getElementById("itemRate").value = "";
+      document.getElementById("itemDiscount").value = "0";
+      document.getElementById("itemQty").value = "1";
+      renderInvoicePreview();
+    }
+
+    function renderSavedInvoices() {
+      const invoices = getInvoices();
+      const tbody = document.getElementById("savedInvoicesBody");
+      if (!invoices.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">No saved invoices yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = invoices.map(inv => `
+        <tr>
+          <td>${escapeHtml(inv.serial)}</td>
+          <td>${escapeHtml(inv.date)}</td>
+          <td>${escapeHtml(inv.customerName || "-")}</td>
+          <td>${escapeHtml(inv.mpoName || "-")}</td>
+          <td class="num">${Number(inv.netTotal).toFixed(2)}</td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="loadInvoiceToPreview(${inv.id})">View/Print</button>
+            ${currentRole === "admin" ? `<button class="btn btn-danger btn-sm" onclick="deleteSavedInvoice(${inv.id})">Delete</button>` : ""}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function loadInvoiceToPreview(id) {
+      const inv = getInvoices().find(x => x.id === id);
+      if (!inv) return;
+      document.getElementById("serialNo").value = inv.serial;
+      document.getElementById("invoiceDate").value = inv.date;
+      document.getElementById("customerName").value = inv.customerName || "";
+      document.getElementById("customerAddress").value = inv.customerAddress || "";
+      document.getElementById("customerMobile").value = inv.customerMobile || "";
+      document.getElementById("mpoName").value = inv.mpoName || "";
+      document.getElementById("mpoMobile").value = inv.mpoMobile || "";
+      currentItems = JSON.parse(JSON.stringify(inv.items || []));
+      switchTab("invoice");
+      renderInvoicePreview();
+    }
+
+    function deleteSavedInvoice(id) {
+      if (currentRole !== "admin") return;
+      const filtered = getInvoices().filter(x => x.id !== id);
+      saveInvoicesList(filtered);
+      renderSavedInvoices();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    applyLogos();
+    initQueryPortalHint();
+    renderInvoicePreview();
+  </script>
+</body>
+</html>
